@@ -27,6 +27,10 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth; /* Desplazamiento suave para el botón de inicio */
+        }
+
         body {
             font-family: var(--font-body);
             background-color: var(--azul-oscuro);
@@ -132,7 +136,7 @@
             filter: drop-shadow(5px 5px 0px rgba(0,0,0,0.5));
         }
 
-        /* --- GLOBOS DE DIÁLOGO CORREGIDOS --- */
+        /* --- GLOBOS DE DIÁLOGO --- */
         .bubble {
             position: relative;
             background: var(--blanco);
@@ -146,7 +150,7 @@
             text-align: center;
         }
 
-        /* Picos de globo normal */
+        /* Picos de globo de habla normal */
         .bubble-speak::after {
             content: '';
             position: absolute;
@@ -169,13 +173,14 @@
             z-index: 1;
         }
 
-        /* Estilo Nube de Pensamiento (CORREGIDO: Ya no es un óvalo estricto) */
+        /* --- CORRECCIÓN: NUBE DE PENSAMIENTO --- */
+        /* Cambiamos el border-radius para que sea más rectangular y quepa el texto */
         .thought-bubble {
-            border-radius: 40px; /* Bordes redondeados pero manteniendo forma rectangular */
+            border-radius: 40px; 
             border: 3px solid var(--negro);
         }
         
-        /* Círculos pequeños del pensamiento */
+        /* Círculos pequeños del pensamiento (la cola) */
         .thought-bubble::after {
             content: '';
             position: absolute;
@@ -199,8 +204,8 @@
             border-radius: 50%;
         }
 
+        /* Ajustes responsivos para las colas de los globos */
         @media(max-width: 767px) {
-            /* Ajuste para móviles: los círculos van arriba */
             .thought-bubble::after { left: 50%; top: -20px; }
             .thought-bubble::before { left: 45%; top: -35px; }
         }
@@ -341,7 +346,7 @@
             line-height: 1.5;
         }
 
-        /* --- ESTILOS DEL EJEMPLO FINAL --- */
+        /* --- ESTILOS DEL EJEMPLO FINAL (CASE STUDY) --- */
         .case-study {
             background: var(--blanco);
             border: 3px solid var(--negro);
@@ -360,21 +365,22 @@
             font-family: var(--font-title);
             font-size: 1.2rem;
             text-align: center;
+            text-transform: uppercase;
         }
 
         .case-body {
             padding: 15px;
             font-size: 0.95rem;
             display: grid;
-            gap: 10px;
+            gap: 15px;
         }
 
         .step-row {
             display: flex;
             align-items: flex-start;
-            gap: 10px;
+            gap: 15px;
             border-bottom: 1px dashed #ccc;
-            padding-bottom: 8px;
+            padding-bottom: 10px;
         }
         .step-row:last-child { border-bottom: none; }
 
@@ -382,15 +388,24 @@
             background: var(--negro);
             color: var(--amarillo);
             font-weight: bold;
-            width: 25px;
-            height: 25px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
             flex-shrink: 0;
+            font-family: var(--font-title);
+            font-size: 1.1rem;
         }
 
+        .step-content strong {
+            display: block;
+            color: var(--morado);
+            margin-bottom: 4px;
+        }
+
+        /* Botón Final */
         .final-btn {
             margin-top: 25px;
             background: var(--amarillo);
@@ -412,7 +427,7 @@
             box-shadow: 3px 3px 0px var(--negro);
         }
 
-        /* Elementos decorativos */
+        /* Elementos decorativos (Navegador) */
         .browser-mock {
             background: #fff;
             border: 3px solid #000;
@@ -463,7 +478,7 @@
                 </div>
 
                 <div class="bubble thought-bubble">
-                    <p>Hmm... este artículo tiene gráficos bonitos y dice "Copyright 2025". Me quedaré aquí leyendo hasta el final para ver si es verdad...</p>
+                    <p>Hmm... este artículo tiene gráficos bonitos y testimonios de "doctores". Me quedaré aquí leyendo hasta el final para ver si es verdad...</p>
                 </div>
             </div>
 
@@ -495,7 +510,7 @@
                 </div>
 
                 <div class="bubble bubble-speak">
-                    <p>¡Espera! Los verdaderos detectives no se quedan solo en la escena del crimen. ¡La rodean! Es hora de usar la <strong>LECTURA LATERAL</strong>.</p>
+                    <p>¡Alto ahí! No te quedes solo con esa fuente. ¡Salte de la página! Es hora de usar la <strong>LECTURA LATERAL</strong> y comparar información.</p>
                 </div>
             </div>
 
@@ -509,7 +524,7 @@
             <div class="panel-bg"></div>
 
             <div class="title-box p3-title">
-                <h2>¡Investiga la fuente, no solo la noticia!</h2>
+                <h2>¡Compara lo que dicen otras fuentes!</h2>
             </div>
 
             <div class="scene">
@@ -517,25 +532,25 @@
                     <div class="browser-mock">
                         <div class="browser-bar"><div class="dot"></div><div class="dot"></div></div>
                         <div style="display:flex; border-bottom:1px solid #000;">
-                            <div style="flex:1; border-right:1px solid #000; padding:2px; font-size:10px; background:#ddd;">Noticia Limón</div>
+                            <div style="flex:1; border-right:1px solid #000; padding:2px; font-size:10px; background:#ddd;">Sitio Original</div>
                             <div style="flex:1; border-right:1px solid #000; padding:2px; font-size:10px; background:#fff;">Google: Autor</div>
-                            <div style="flex:1; padding:2px; font-size:10px; background:#fff;">Wikipedia</div>
+                            <div style="flex:1; padding:2px; font-size:10px; background:#fff;">Noticias Reales</div>
                         </div>
                         <div style="padding:10px; font-size:12px; font-family:sans-serif;">
                             Buscando: "¿Quién es el autor?"<br>
-                            Buscando: "¿El sitio es confiable?"
+                            Buscando: "¿Qué dice la OMS/FDA?"
                         </div>
                     </div>
                 </div>
 
                 <div class="bubble bubble-speak">
-                    <p>Mi misión no es leer el artículo aún. Primero abro pestañas y busco: ¿Quién es el autor? ¿Qué dicen Wikipedia u otros medios sobre este sitio?</p>
+                    <p>Mi misión es comparar. Abro pestañas y busco: ¿Qué dicen los medios serios sobre esta "cura"? ¿Tiene evidencia científica real?</p>
                 </div>
             </div>
 
             <div class="hotspot-container">
                 <button class="hotspot-btn" onclick="openModal('modal3')">+</button>
-                <div class="hotspot-label">¿Por qué investigar?</div>
+                <div class="hotspot-label">¿Por qué comparar?</div>
             </div>
         </section>
 
@@ -543,11 +558,11 @@
             <div class="panel-bg"></div>
 
             <div class="title-box p4-title">
-                <h2>Caso Resuelto: Evitamos el engaño</h2>
+                <h2>Caso Resuelto: El Método en Acción</h2>
             </div>
 
             <div class="scene">
-                 <div class="detective-wrapper" style="width:120px; height:120px;">
+                 <div class="detective-wrapper" style="width:100px; height:100px;">
                     <svg viewBox="0 0 100 100" class="detective-svg">
                         <circle cx="50" cy="50" r="45" fill="#FFC107" stroke="#000" stroke-width="3"/>
                         <path d="M30 40 L45 40 M55 40 L70 40" stroke="#000" stroke-width="3"/>
@@ -563,31 +578,35 @@
 
             <div class="case-study">
                 <div class="case-header">
-                    EJEMPLO REAL: EL FALSO DESINFECTANTE
+                    EJEMPLO REAL: EL CASO DEL DIÓXIDO DE CLORO
                 </div>
                 <div class="case-body">
                     <div class="step-row">
                         <div class="step-num">1</div>
-                        <div>
-                            <strong>El Rumor:</strong> Te llega un mensaje de que "helicópteros rociarán desinfectante" en la ciudad.
+                        <div class="step-content">
+                            <strong>El Rumor (Fuente A):</strong>
+                            Un sitio web ("Medios y Estrategias") dice que el dióxido de cloro cura enfermedades y mejora la salud.
                         </div>
                     </div>
                     <div class="step-row">
                         <div class="step-num">2</div>
-                        <div>
-                            <strong>Acción Vertical (Error):</strong> Leer solo el mensaje y asustarse por los logos "oficiales".
+                        <div class="step-content">
+                            <strong>Lectura Lateral (Acción):</strong>
+                            En lugar de creernos el artículo, abrimos una nueva pestaña y buscamos: <em>"Dióxido de Cloro OMS"</em> o <em>"Dióxido de Cloro es seguro"</em>.
                         </div>
                     </div>
                     <div class="step-row">
                         <div class="step-num">3</div>
-                        <div>
-                            <strong>Acción Lateral (Correcto):</strong> Abres Google y buscas "helicópteros desinfectante noticia real".
+                        <div class="step-content">
+                            <strong>Comparación (Fuente B):</strong>
+                            Encontramos noticias de fuentes confiables (La Nación, BBC, FDA) que advierten que es peligroso y no cura nada.
                         </div>
                     </div>
                     <div class="step-row">
                         <div class="step-num">4</div>
-                        <div>
-                            <strong>Resultado:</strong> Encuentras medios serios desmintiendo la noticia. ¡No lo compartes!
+                        <div class="step-content">
+                            <strong>Veredicto:</strong>
+                            Al comparar, descubrimos que la Fuente A no tiene evidencia científica. ¡Evitamos un riesgo de salud!
                         </div>
                     </div>
                 </div>
@@ -605,8 +624,8 @@
                 <button class="close-btn" onclick="closeModal(null, 'modal1')">X</button>
             </div>
             <div class="modal-body">
-                <p>Es lo que hacemos por instinto: quedarnos en la misma página y leerla de arriba a abajo.</p>
-                <p><strong>¡Cuidado!</strong> Los sitios de noticias falsas se diseñan para parecer profesionales. Si te quedas dentro, es fácil caer en el engaño.</p>
+                <p>Es leer una página de arriba a abajo, quedándote solo en ella para evaluarla.</p>
+                <p><strong>¡Es peligroso!</strong> Los sitios de desinformación suelen tener diseños profesionales y nombres que suenan serios para engañarte si no sales de ellos.</p>
             </div>
         </div>
     </div>
@@ -619,7 +638,7 @@
             </div>
             <div class="modal-body">
                 <p>Es la estrategia de los verificadores profesionales.</p>
-                <p>En lugar de leer hacia abajo, <strong>TE SALES</strong> del sitio y abres nuevas pestañas para buscar qué dicen otros sobre esa información.</p>
+                <p>En lugar de leer el contenido inmediatamente, <strong>TE SALES</strong> del sitio original y abres nuevas pestañas para investigar qué dicen otros (como Wikipedia o medios serios) sobre esa fuente.</p>
             </div>
         </div>
     </div>
@@ -627,12 +646,16 @@
     <div id="modal3" class="modal-overlay" onclick="closeModal(event, 'modal3')">
         <div class="modal-content" onclick="event.stopPropagation()">
             <div class="modal-header">
-                <h3>¿Por qué investigar?</h3>
+                <h3>¿Por qué comparar?</h3>
                 <button class="close-btn" onclick="closeModal(null, 'modal3')">X</button>
             </div>
             <div class="modal-body">
-                <p>Si no conoces la fuente, no puedes valorar su autoridad.</p>
-                <p>Investigar al autor o al sitio en Wikipedia te ayuda a decidir si vale la pena confiar en ellos antes de leer su contenido.</p>
+                <p>Al comparar fuentes puedes detectar:</p>
+                <ul>
+                    <li>Si la información está desactualizada.</li>
+                    <li>Si el autor tiene un sesgo o intención oculta.</li>
+                    <li>Si existe evidencia real que apoye lo que dicen.</li>
+                </ul>
             </div>
         </div>
     </div>
